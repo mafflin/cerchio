@@ -30,7 +30,7 @@ class DayCircle {
     //! Outer edge on the glass
     function prepare() as Void {
         penWidth = PEN_BASE + (Dial.rim / PEN_DIVISOR);
-        penReach = (penWidth + 1) / 2;
+        penReach = Numbers.halfUp(penWidth);
         radius = Dial.rim - penReach;
 
         cutWidth = (Dial.rim - SPLIT_OFFSET) / SPLIT_DIVISOR;

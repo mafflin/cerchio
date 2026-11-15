@@ -28,6 +28,12 @@ class RimMark {
         outerEnd = Dial.rim * 2;
     }
 
+    //! Innermost the outline paints: a thick line overshoots its end by
+    //! half its width, rounded up for odd widths
+    function reach() as Number {
+        return innerEnd - Numbers.halfUp(outlineWidth);
+    }
+
     function draw(dc as Dc, position as Float, color as Number) as Void {
         var radians = Dial.radiansOf(position);
 

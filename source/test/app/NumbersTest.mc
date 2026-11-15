@@ -25,6 +25,16 @@ module NumbersTest {
     }
 
     (:test)
+    function halfUp(logger as Test.Logger) as Boolean {
+        Approx.checkEqual(Numbers.halfUp(0), 0, "0");
+        Approx.checkEqual(Numbers.halfUp(1), 1, "1");
+        Approx.checkEqual(Numbers.halfUp(4), 2, "even");
+        Approx.checkEqual(Numbers.halfUp(15), 8, "odd");
+
+        return true;
+    }
+
+    (:test)
     function isBetweenWithin(logger as Test.Logger) as Boolean {
         Approx.check(Numbers.isBetween(5, 1, 10), "inside");
         Approx.check(Numbers.isBetween(1, 1, 10), "from is in");

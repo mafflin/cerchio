@@ -13,8 +13,8 @@ class GoalDot {
     private const MIN_RING = 2;
 
     private var color as Number = Graphics.COLOR_WHITE;
-    private var dotRadius as Number = 1;
     private var ringWidth as Number = 1;
+    private var ringRadius as Number = 1;
 
     private var radius as Number = 0;
 
@@ -28,11 +28,25 @@ class GoalDot {
         progress = new GoalProgress();
     }
 
-    function prepare(circleWidth as Number, circleInnerEdge as Number) as Void {
-        dotRadius = Numbers.round(circleWidth * SIZE_RATIO);
-        ringWidth = Numbers.max(dotRadius / RING_DIVISOR, MIN_RING);
+    //! Inside the marks' reach; their outline is the gap
+    function prepare(circleWidth as Number, markReach as Number) as Void {
+        var dotRadius = Numbers.round(circleWidth * SIZE_RATIO);
 
-        radius = circleInnerEdge - Dial.air - dotRadius;
+        ringWidth = Numbers.max(dotRadius / RING_DIVISOR, MIN_RING);
+        ringRadius = dotRadius - (ringWidth / 2);
+
+        radius = markReach - paintedRadius();
+    }
+
+    //! The ring's pen overshoots its radius by half its width, rounded up
+    function paintedRadius() as Number {
+        return ringRadius + Numbers.halfUp(ringWidth);
+    }
+
+    function centerOf(degrees as Numeric) as Array<Number> {
+        var radians = Dial.radiansOf(degrees);
+
+        return [Dial.pointX(radians, radius), Dial.pointY(radians, radius)];
     }
 
     function setColor(color as Number) as Void {
@@ -70,13 +84,11 @@ class GoalDot {
             return;
         }
 
-        var radians = Dial.radiansOf(position);
-        var x = Dial.pointX(radians, radius);
-        var y = Dial.pointY(radians, radius);
+        var center = centerOf(position);
 
         dc.setColor(colorOf(share), Graphics.COLOR_TRANSPARENT);
 
         dc.setPenWidth(ringWidth);
-        dc.drawCircle(x, y, dotRadius - (ringWidth / 2));
+        dc.drawCircle(center[0], center[1], ringRadius);
     }
 }

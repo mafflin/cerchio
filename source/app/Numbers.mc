@@ -15,6 +15,11 @@ module Numbers {
         return Math.round(value).toNumber();
     }
 
+    //! Half, rounded up; for widths, so not below zero
+    function halfUp(value as Number) as Number {
+        return (value + 1) / 2;
+    }
+
     //! [from, to) on a circle; may wrap past zero
     function isBetween(value as Numeric, from as Numeric, to as Numeric) as Boolean {
         return (from <= to)

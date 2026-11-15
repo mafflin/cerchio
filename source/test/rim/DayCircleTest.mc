@@ -15,7 +15,7 @@ module DayCircleTest {
 
             circle.prepare();
 
-            var reach = (circle.width() + 1) / 2;
+            var reach = Numbers.halfUp(circle.width());
 
             logger.debug(sizes[i] + "px: width " + circle.width() + ", middle " + circle.middle() + ", inner " + circle.inner());
             Approx.checkEqual(circle.width(), 2 + (Dial.rim / 54), sizes[i] + "px width");
