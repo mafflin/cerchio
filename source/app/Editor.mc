@@ -12,6 +12,7 @@ class Editor {
 
     private var currentAccent as Number = DEFAULT_COLOR;
     private var currentData as Number = DEFAULT_COLOR;
+    private var midnightOnTop as Boolean = false;
 
     //! Slot the editor pulses, or null
     private var pulsed as Number? = null;
@@ -30,6 +31,12 @@ class Editor {
         return currentData;
     }
 
+    //! The Midnight Up style; Noon Up otherwise, also when the editor gives
+    //! none
+    function isMidnightOnTop() as Boolean {
+        return midnightOnTop;
+    }
+
     function pulsedSlot() as Number? {
         return pulsed;
     }
@@ -37,6 +44,7 @@ class Editor {
     function apply(config as WatchFaceConfig.Settings, editedType as WatchFaceConfigType?) as Void {
         currentAccent = colorOf(config.accentColor);
         currentData = colorOf(config.complicationColor);
+        midnightOnTop = (config.styleId == StyleId.MIDNIGHT_UP);
         applyComplications(config.complicationSettings);
 
         if (editedType != WatchUi.WATCH_FACE_CONFIG_TYPE_COMPLICATION) {

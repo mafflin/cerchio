@@ -14,8 +14,9 @@ module Dial {
     const SECONDS_PER_TURN = 60;
     const DEGREES_PER_SECOND = DEGREES_PER_CIRCLE / SECONDS_PER_TURN;
 
-    //! Midnight at the bottom, noon at the top
-    const MIDNIGHT_DEGREES = HALF_TURN;
+    //! Midnight at the bottom, noon at the top; midnight at the top when
+    //! turned
+    var midnightDegrees as Number = HALF_TURN;
 
     var screenWidth as Number = 0;
     var screenHeight as Number = 0;
@@ -37,9 +38,13 @@ module Dial {
         air = rim / AIR_DIVISOR;
     }
 
+    function setMidnightOnTop(onTop as Boolean) as Void {
+        midnightDegrees = onTop ? 0 : HALF_TURN;
+    }
+
     //! Degrees clockwise from the top
     function positionOfMinute(minutes as Number) as Float {
-        var degrees = MIDNIGHT_DEGREES + (minutes.toFloat() * DEGREES_PER_CIRCLE / Clock.MINUTES_PER_DAY);
+        var degrees = midnightDegrees + (minutes.toFloat() * DEGREES_PER_CIRCLE / Clock.MINUTES_PER_DAY);
 
         return (degrees >= DEGREES_PER_CIRCLE) ? (degrees - DEGREES_PER_CIRCLE) : degrees;
     }

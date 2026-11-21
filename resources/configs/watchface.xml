@@ -1,5 +1,10 @@
 <resources xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <watchface-config>
+        <!-- Ids match StyleId -->
+        <styles>
+            <style id="0" label="@Strings.StyleNoonUp" default="true"/>
+            <style id="1" label="@Strings.StyleMidnightUp"/>
+        </styles>
         <!-- MIP 64 color palette. No black: it's the background. -->
         <accentColors>
             <color label="@Strings.ColorWhite" default="true">0xFFFFFF</color>

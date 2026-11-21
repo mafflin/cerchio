@@ -82,7 +82,7 @@ class CerchioView extends WatchUi.WatchFace {
             fields.follow(shown);
         }
 
-        applyColors();
+        applyLook();
         redraw();
     }
 
@@ -195,7 +195,7 @@ class CerchioView extends WatchUi.WatchFace {
         }
     }
 
-    private function applyColors() as Void {
+    private function applyLook() as Void {
         var accent = editor.accentColor();
         var data = editor.dataColor();
 
@@ -204,6 +204,8 @@ class CerchioView extends WatchUi.WatchFace {
         timeDisplay.setColor(data);
         statusBar.setColor(data);
         fields.setColor(data);
+
+        Dial.setMidnightOnTop(editor.isMidnightOnTop());
     }
 
     private function redraw() as Void {

@@ -26,11 +26,35 @@ module DialTest {
 
     (:test)
     function positionOfMinute(logger as Test.Logger) as Boolean {
+        Dial.setMidnightOnTop(false);
+
         Approx.check(Approx.isNear(Dial.positionOfMinute(0), 180.0, TOLERANCE), "midnight at the bottom");
         Approx.check(Approx.isNear(Dial.positionOfMinute(6 * 60), 270.0, TOLERANCE), "06:00 on the left");
         Approx.check(Approx.isNear(Dial.positionOfMinute(12 * 60), 0.0, TOLERANCE), "noon at the top");
         Approx.check(Approx.isNear(Dial.positionOfMinute(18 * 60), 90.0, TOLERANCE), "18:00 on the right");
         Approx.check(Approx.isNear(Dial.positionOfMinute(Clock.MINUTES_PER_DAY - 1), 179.75, TOLERANCE), "23:59 just before the bottom");
+
+        return true;
+    }
+
+    //! Shared state: back to the default for the other tests
+    (:test)
+    function positionOfMinuteTurned(logger as Test.Logger) as Boolean {
+        Dial.setMidnightOnTop(true);
+
+        var midnight = Dial.positionOfMinute(0);
+        var morning = Dial.positionOfMinute(6 * 60);
+        var noon = Dial.positionOfMinute(12 * 60);
+        var evening = Dial.positionOfMinute(18 * 60);
+        var lastMinute = Dial.positionOfMinute(Clock.MINUTES_PER_DAY - 1);
+
+        Dial.setMidnightOnTop(false);
+
+        Approx.check(Approx.isNear(midnight, 0.0, TOLERANCE), "midnight at the top");
+        Approx.check(Approx.isNear(morning, 90.0, TOLERANCE), "06:00 on the right");
+        Approx.check(Approx.isNear(noon, 180.0, TOLERANCE), "noon at the bottom");
+        Approx.check(Approx.isNear(evening, 270.0, TOLERANCE), "18:00 on the left");
+        Approx.check(Approx.isNear(lastMinute, 359.75, TOLERANCE), "23:59 just before the top");
 
         return true;
     }
