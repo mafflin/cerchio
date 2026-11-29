@@ -8,8 +8,6 @@ class DistanceKind extends FieldKind {
     private const METERS_PER_KILOMETER = 1000.0;
     private const METERS_PER_MILE = 1609.344;
 
-    private const DISTANCE_FORMAT = "%.1f";
-
     function initialize(resourceId as ResourceId?) {
         FieldKind.initialize(resourceId);
     }
@@ -25,6 +23,6 @@ class DistanceKind extends FieldKind {
         var meters = ValueFormat.decimal(value);
         var perUnit = (Clock.settings().distanceUnits == System.UNIT_STATUTE) ? METERS_PER_MILE : METERS_PER_KILOMETER;
 
-        return (meters / perUnit).format(DISTANCE_FORMAT);
+        return (meters / perUnit).format(ValueFormat.DECIMAL_FORMAT);
     }
 }

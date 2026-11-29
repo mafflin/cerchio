@@ -18,7 +18,8 @@ class ComplicationField extends WatchUi.Drawable {
     private var complicationId as Complications.Id;
     private var text as String = "";
 
-    private var kind as FieldKind? = null;
+    //! Plain, without a complication
+    private var kind as FieldKind;
     private var kindType as Complications.Type? = null;
     private var color as Number = Graphics.COLOR_WHITE;
 
@@ -30,6 +31,7 @@ class ComplicationField extends WatchUi.Drawable {
 
         self.slotId = slotId;
         complicationId = new Complications.Id(defaultType);
+        kind = new FieldKind(null);
     }
 
     function prepare(dc as Dc, centerY as Number) as Void {
@@ -41,9 +43,7 @@ class ComplicationField extends WatchUi.Drawable {
     }
 
     function contentWidth(dc as Dc) as Number {
-        var shown = kind;
-
-        return IconText.widthOf(dc, (shown != null) ? shown.icon() : null, text);
+        return IconText.widthOf(dc, kind.icon(), text);
     }
 
     function placeContent(left as Number, contentWidth as Number) as Void {
@@ -73,9 +73,7 @@ class ComplicationField extends WatchUi.Drawable {
     }
 
     function followsClock() as Boolean {
-        var shown = kind;
-
-        return (shown != null) && shown.followsClock();
+        return kind.followsClock();
     }
 
     function refresh() as Void {
@@ -83,8 +81,7 @@ class ComplicationField extends WatchUi.Drawable {
 
         if (complication == null) {
             text = ValueFormat.NOTHING;
-            kind = null;
-            kindType = null;
+            kindOf(null);
             return;
         }
 
@@ -92,14 +89,7 @@ class ComplicationField extends WatchUi.Drawable {
     }
 
     function draw(dc as Dc) as Void {
-        var shown = kind;
-
-        if (shown == null) {
-            IconText.draw(dc, contentLeft, locY.toNumber(), null, text, color, color);
-            return;
-        }
-
-        IconText.draw(dc, contentLeft, locY.toNumber(), shown.icon(), text, color, shown.iconTint(color));
+        IconText.draw(dc, contentLeft, locY.toNumber(), kind.icon(), text, color, kind.iconTint(color));
     }
 
     //! [left, top, right, bottom], null for nothing
@@ -110,8 +100,7 @@ class ComplicationField extends WatchUi.Drawable {
 
         var top = locY.toNumber();
         var bottom = top + height.toNumber();
-        var shown = kind;
-        var icon = (shown != null) ? shown.icon() : null;
+        var icon = kind.icon();
 
         if (icon != null) {
             var iconTop = IconText.iconTop(top, icon);
@@ -136,16 +125,13 @@ class ComplicationField extends WatchUi.Drawable {
 
     //! Cached until the type changes
     private function kindOf(type as Complications.Type?) as FieldKind {
-        var current = kind;
-
-        if ((current != null) && (type == kindType)) {
-            return current;
+        if (type == kindType) {
+            return kind;
         }
 
-        current = FieldKinds.of(type);
-        kind = current;
+        kind = FieldKinds.of(type);
         kindType = type;
 
-        return current;
+        return kind;
     }
 }

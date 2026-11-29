@@ -5,9 +5,9 @@ import Toybox.System;
 //! Sky blue past a day, amber past two, orange past three
 class Recovery extends Icon {
 
-    private const DAY_MINUTES = 1440;
-    private const TWO_DAYS_MINUTES = 2880;
-    private const THREE_DAYS_MINUTES = 4320;
+    private const DAY_MINUTES = Clock.MINUTES_PER_DAY as Number;
+    private const TWO_DAYS_MINUTES = (2 * Clock.MINUTES_PER_DAY) as Number;
+    private const THREE_DAYS_MINUTES = (3 * Clock.MINUTES_PER_DAY) as Number;
 
     private var recoveryId as Complications.Id;
 
