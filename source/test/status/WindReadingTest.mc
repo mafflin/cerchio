@@ -16,12 +16,12 @@ module WindReadingTest {
         Approx.checkEqual(reading.colorAt(0, LIGHT), LIGHT, "still");
         Approx.checkEqual(reading.colorAt(5.0, LIGHT), LIGHT, "18 km/h");
         Approx.checkEqual(reading.colorAt(5.5, LIGHT), LIGHT, "19.8 km/h");
-        Approx.checkEqual(reading.colorAt(5.6, LIGHT), DayColors.NIGHT, "20.2 km/h");
-        Approx.checkEqual(reading.colorAt(10.8, LIGHT), DayColors.NIGHT, "38.9 km/h");
-        Approx.checkEqual(reading.colorAt(10.9, LIGHT), DayColors.DAY, "39.2 km/h");
-        Approx.checkEqual(reading.colorAt(17.2, LIGHT), DayColors.DAY, "61.9 km/h");
-        Approx.checkEqual(reading.colorAt(17.3, LIGHT), DayColors.TWILIGHT, "62.3 km/h");
-        Approx.checkEqual(reading.colorAt(33, LIGHT), DayColors.TWILIGHT, "118.8 km/h");
+        Approx.checkEqual(reading.colorAt(5.6, LIGHT), Palette.TIER_1, "20.2 km/h");
+        Approx.checkEqual(reading.colorAt(10.8, LIGHT), Palette.TIER_1, "38.9 km/h");
+        Approx.checkEqual(reading.colorAt(10.9, LIGHT), Palette.TIER_2, "39.2 km/h");
+        Approx.checkEqual(reading.colorAt(17.2, LIGHT), Palette.TIER_2, "61.9 km/h");
+        Approx.checkEqual(reading.colorAt(17.3, LIGHT), Palette.TIER_3, "62.3 km/h");
+        Approx.checkEqual(reading.colorAt(33, LIGHT), Palette.TIER_3, "118.8 km/h");
 
         return true;
     }

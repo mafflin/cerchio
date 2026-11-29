@@ -9,9 +9,6 @@ class Battery extends Icon {
     private const LOW_LEVEL = 1;
     private const TOP_LEVEL = 10;
 
-    private const EMPTY_COLOR = Palette.ORANGE;
-    private const LOW_COLOR = Palette.AMBER;
-
     private var images as Array<ResourceId> = [
         Rez.Drawables.Battery0,
         Rez.Drawables.Battery10,
@@ -53,11 +50,11 @@ class Battery extends Icon {
 
     function tintFor(shownLevel as Number, plainColor as Number) as Number {
         if (shownLevel == EMPTY_LEVEL) {
-            return EMPTY_COLOR;
+            return Palette.TIER_3;
         }
 
         if (shownLevel == LOW_LEVEL) {
-            return LOW_COLOR;
+            return Palette.TIER_2;
         }
 
         return plainColor;

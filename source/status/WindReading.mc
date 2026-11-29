@@ -83,15 +83,15 @@ class WindReading {
         var strength = strengthFor(windSpeed);
 
         if (strength == GALE) {
-            return DayColors.TWILIGHT;
+            return Palette.TIER_3;
         }
 
         if (strength == STRONG) {
-            return DayColors.DAY;
+            return Palette.TIER_2;
         }
 
         if (strength == MODERATE) {
-            return DayColors.NIGHT;
+            return Palette.TIER_1;
         }
 
         return lightColor;

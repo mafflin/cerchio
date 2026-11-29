@@ -37,15 +37,15 @@ class Recovery extends Icon {
 
     function tintFor(remaining as Number, plainColor as Number) as Number {
         if (remaining > THREE_DAYS_MINUTES) {
-            return DayColors.TWILIGHT;
+            return Palette.TIER_3;
         }
 
         if (remaining > TWO_DAYS_MINUTES) {
-            return DayColors.DAY;
+            return Palette.TIER_2;
         }
 
         if (remaining > DAY_MINUTES) {
-            return DayColors.NIGHT;
+            return Palette.TIER_1;
         }
 
         return plainColor;

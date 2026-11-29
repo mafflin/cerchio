@@ -26,8 +26,8 @@ module BatteryTest {
         var battery = new Battery();
         var plain = Graphics.COLOR_WHITE;
 
-        Approx.checkEqual(battery.tintFor(0, plain), Palette.ORANGE, "empty");
-        Approx.checkEqual(battery.tintFor(1, plain), Palette.AMBER, "low");
+        Approx.checkEqual(battery.tintFor(0, plain), Palette.TIER_3, "empty");
+        Approx.checkEqual(battery.tintFor(1, plain), Palette.TIER_2, "low");
         Approx.checkEqual(battery.tintFor(2, plain), plain, "20%");
         Approx.checkEqual(battery.tintFor(10, plain), plain, "full");
 
