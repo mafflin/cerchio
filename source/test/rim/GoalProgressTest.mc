@@ -24,7 +24,9 @@ module GoalProgressTest {
         Approx.checkEqual(progress.shareOf(5000, 10000) as Float, 0.5, "halfway");
         Approx.check(Approx.isNear(progress.shareOf(1, 3), 0.3333, 0.001), "a third");
         Approx.checkEqual(progress.shareOf(10000, 10000) as Float, 1.0, "done");
-        Approx.checkEqual(progress.shareOf(25000, 10000) as Float, 1.0, "past the goal");
+        Approx.checkEqual(progress.shareOf(25000, 10000) as Float, 2.5, "past the goal");
+        Approx.checkEqual(progress.shareOf(30000, 10000) as Float, 3.0, "three goals");
+        Approx.checkEqual(progress.shareOf(45000, 10000) as Float, 4.5, "past three goals");
 
         return true;
     }

@@ -25,14 +25,10 @@ class GoalProgress {
         return shareDone;
     }
 
-    //! 0 to 1; null without a goal
+    //! 0 and up; null without a goal
     function shareOf(value as Number?, goal as Number?) as Float? {
         if ((value == null) || (goal == null) || (goal <= 0)) {
             return null;
-        }
-
-        if (value >= goal) {
-            return 1.0;
         }
 
         return value.toFloat() / goal;

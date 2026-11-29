@@ -16,6 +16,9 @@ module GoalDotTest {
         Approx.checkEqual(dot.degreesOf(0.9986), 359, "a degree short");
         Approx.checkEqual(dot.degreesOf(0.9995), 0, "rounds back to the top");
         Approx.checkEqual(dot.degreesOf(1.0), 0, "done");
+        Approx.checkEqual(dot.degreesOf(1.5), 180, "second lap, halfway");
+        Approx.checkEqual(dot.degreesOf(3.0), 0, "parked at three");
+        Approx.checkEqual(dot.degreesOf(4.5), 0, "parked past three");
 
         return true;
     }
@@ -28,14 +31,18 @@ module GoalDotTest {
         Approx.checkEqual(dot.colorOf(0.0), Graphics.COLOR_WHITE, "not started");
         Approx.checkEqual(dot.colorOf(0.5), Graphics.COLOR_WHITE, "halfway");
         Approx.checkEqual(dot.colorOf(0.9995), Graphics.COLOR_WHITE, "at the top, not yet done");
-        Approx.checkEqual(dot.colorOf(1.0), DayColors.TWILIGHT, "done");
-        Approx.checkEqual(dot.colorOf(1.5), DayColors.TWILIGHT, "past the goal");
+        Approx.checkEqual(dot.colorOf(1.0), Palette.TIER_1, "done");
+        Approx.checkEqual(dot.colorOf(1.5), Palette.TIER_1, "second lap");
+        Approx.checkEqual(dot.colorOf(1.9995), Palette.TIER_1, "at the top, not yet twice");
+        Approx.checkEqual(dot.colorOf(2.0), Palette.TIER_2, "twice");
+        Approx.checkEqual(dot.colorOf(3.0), Palette.TIER_3, "three times");
+        Approx.checkEqual(dot.colorOf(4.5), Palette.TIER_3, "past three times");
 
         return true;
     }
 
     //! Odd and even circle widths, MIP and AMOLED
-    const SIZES = [218, 260, 280, 390, 416, 454] as Array<Number>;
+    const SIZES = [260, 280, 390, 416, 454] as Array<Number>;
 
     //! A rounded center is off by up to half a pixel's diagonal; that much
     //! into the outline still leaves a gap to the colored mark

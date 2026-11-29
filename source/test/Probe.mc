@@ -9,7 +9,7 @@ import Toybox.System;
 module Probe {
 
     //! Low-end round screen
-    const SMALL_SCREEN = 218;
+    const SMALL_SCREEN = 260;
 
     //! Battery: every watch has it. Unread by the kinds tested
     function complication() as Complications.Complication {

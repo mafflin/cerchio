@@ -13,7 +13,7 @@ Above the time, icons shown only when there is something to report:
 
 Below it, two data fields of your choice, each an icon and its value: the weather as an icon for the conditions beside the temperature, and the sun as its next sunset or sunrise, its icon orange through dawn and dusk and a whole amber sun around solar noon.
 
-- A goal dot glides round from the top as your steps goal is done, a ring that turns orange once it is done
+- A goal dot glides round from the top as your steps goal is done, a ring that turns into a sky blue dot once it is done, then goes round again, amber at twice the goal and orange at three times, where it stays at the top
 - Set on the watch in Garmin's watch face editor: the style, Noon Up or Midnight Up, data fields, a color for the time and data, and an accent for the hour, the seconds and the goal dot
 - On AMOLED screens, always-on mode shows just the time
 - Open source under the MIT License: github.com/mafflin/cerchio

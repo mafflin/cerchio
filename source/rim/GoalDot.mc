@@ -1,9 +1,12 @@
 import Toybox.Graphics;
 import Toybox.Lang;
 
-//! Goal progress as a ring on the rim; a ring so it isn't mistaken for the
-//! seconds dot
+//! Goal progress on the rim: a ring until done, so it isn't mistaken for the
+//! seconds dot, then a smaller filled dot. Laps up to three goals, colored
+//! per lap.
 class GoalDot {
+
+    private const MAX_LAPS = 3.0;
 
     //! Against the circle's width
     private const SIZE_RATIO = 1.25;
@@ -68,13 +71,29 @@ class GoalDot {
         self.share = share;
     }
 
-    //! Done wraps back to the top
+    //! Each lap wraps back to the top; parks there at three
     function degreesOf(share as Float) as Number {
+        if (share >= MAX_LAPS) {
+            return 0;
+        }
+
         return Numbers.round(share * Dial.DEGREES_PER_CIRCLE) % Dial.DEGREES_PER_CIRCLE;
     }
 
     function colorOf(share as Float) as Number {
-        return (share >= 1.0) ? DayColors.TWILIGHT : color;
+        if (share >= MAX_LAPS) {
+            return Palette.TIER_3;
+        }
+
+        if (share >= 2.0) {
+            return Palette.TIER_2;
+        }
+
+        if (share >= 1.0) {
+            return Palette.TIER_1;
+        }
+
+        return color;
     }
 
     function draw(dc as Dc) as Void {
@@ -87,6 +106,11 @@ class GoalDot {
         var center = centerOf(position);
 
         dc.setColor(colorOf(share), Graphics.COLOR_TRANSPARENT);
+
+        if (share >= 1.0) {
+            dc.fillCircle(center[0], center[1], ringRadius);
+            return;
+        }
 
         dc.setPenWidth(ringWidth);
         dc.drawCircle(center[0], center[1], ringRadius);
