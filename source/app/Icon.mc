@@ -24,6 +24,7 @@ class Icon {
         self.resourceId = resourceId;
     }
 
+    //! True with something to show; icons read their data here
     function isReporting(settings as System.DeviceSettings) as Boolean {
         return true;
     }
@@ -60,11 +61,7 @@ class Icon {
     }
 
     protected function bitmap() as BitmapResource {
-        if (loaded == null) {
-            loaded = WatchUi.loadResource(resourceId as ResourceId) as BitmapResource;
-        }
-
-        return loaded as BitmapResource;
+        return chooseResource(resourceId as ResourceId);
     }
 
     protected function tint() as Number {

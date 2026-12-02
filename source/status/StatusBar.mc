@@ -45,7 +45,7 @@ class StatusBar {
     }
 
     function draw(dc as Dc) as Void {
-        var count = countShown();
+        var count = refreshShown();
 
         if (count == 0) {
             return;
@@ -140,7 +140,7 @@ class StatusBar {
         return Numbers.min(chord, Dial.screenWidth);
     }
 
-    private function countShown() as Number {
+    private function refreshShown() as Number {
         var settings = Clock.settings();
         var count = 0;
 

@@ -48,8 +48,12 @@ class Daylight {
         var sunMoved = (sunrise != sunriseMinute) || (sunset != sunsetMinute);
         var sunKnown = (sunrise != null) && (sunset != null);
 
+        var cameIn = false;
+
         // Not every minute: it would flap between weather station and last fix.
-        var cameIn = sunKnown && (sunMoved || isLatitudeDue(minute)) && readLatitude(minute);
+        if (sunKnown && (sunMoved || isLatitudeDue(minute))) {
+            cameIn = readLatitude(minute);
+        }
 
         if (!sunMoved && !cameIn) {
             return;
