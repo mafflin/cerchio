@@ -41,7 +41,6 @@ module GoalDotTest {
         return true;
     }
 
-    //! Odd and even circle widths, MIP and AMOLED
     const SIZES = [260, 280, 390, 416, 454] as Array<Number>;
 
     //! A rounded center is off by up to half a pixel's diagonal; that much
@@ -58,8 +57,8 @@ module GoalDotTest {
 
             Probe.screen(size);
             circle.prepare();
-            mark.prepare(circle.width(), circle.middle());
-            dot.prepare(circle.width(), mark.reach());
+            mark.prepare(circle.middle());
+            dot.prepare(mark.reach());
 
             // Rounded centers, at every angle the dot can take
             for (var degrees = 0; degrees < Dial.DEGREES_PER_CIRCLE; degrees++) {

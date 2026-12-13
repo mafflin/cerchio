@@ -8,12 +8,11 @@ class GoalDot {
 
     private const MAX_LAPS = 3.0;
 
-    //! Against the circle's width
-    private const SIZE_RATIO = 1.25;
+    //! A share of the radius, grows with the screen
+    private const RADIUS_DIVISOR = 26;
 
     //! Against the dot's radius
     private const RING_DIVISOR = 2;
-    private const MIN_RING = 2;
 
     private var color as Number = Graphics.COLOR_WHITE;
     private var ringWidth as Number = 1;
@@ -32,10 +31,10 @@ class GoalDot {
     }
 
     //! Inside the marks' reach; their outline is the gap
-    function prepare(circleWidth as Number, markReach as Number) as Void {
-        var dotRadius = Numbers.round(circleWidth * SIZE_RATIO);
+    function prepare(markReach as Number) as Void {
+        var dotRadius = Dial.rim / RADIUS_DIVISOR;
 
-        ringWidth = Numbers.max(dotRadius / RING_DIVISOR, MIN_RING);
+        ringWidth = dotRadius / RING_DIVISOR;
         ringRadius = dotRadius - (ringWidth / 2);
 
         radius = markReach - paintedRadius();

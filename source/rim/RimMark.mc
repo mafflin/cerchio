@@ -5,9 +5,10 @@ import Toybox.Lang;
 //! the noon mark.
 class RimMark {
 
-    //! Multiples of the circle's width
-    private const WIDTH_FACTOR = 2;
-    private const OUTLINE_FACTOR = 3;
+    //! Shares of the radius; the border goes either side of the line, so
+    //! the outline stays even
+    private const WIDTH_DIVISOR = 16;
+    private const BORDER_DIVISOR = 65;
 
     private var width as Number = 1;
     private var outlineWidth as Number = 1;
@@ -18,13 +19,14 @@ class RimMark {
     function initialize() {
     }
 
-    function prepare(circleWidth as Number, circleMiddle as Number) as Void {
-        width = circleWidth * WIDTH_FACTOR;
-        outlineWidth = circleWidth * OUTLINE_FACTOR;
+    function prepare(circleMiddle as Number) as Void {
+        width = Dial.rim / WIDTH_DIVISOR;
+        outlineWidth = width + (2 * (Dial.rim / BORDER_DIVISOR));
+
+        innerEnd = circleMiddle - (Dial.air / 2);
 
         // Far past the glass: a long line keeps its angle despite pixel
         // rounding
-        innerEnd = circleMiddle - (Dial.air / 2);
         outerEnd = Dial.rim * 2;
     }
 

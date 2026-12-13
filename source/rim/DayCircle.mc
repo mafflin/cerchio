@@ -9,9 +9,8 @@ class DayCircle {
     private const PEN_BASE = 2;
     private const PEN_DIVISOR = 54;
 
-    //! Gap width; grows faster than the screen
-    private const SPLIT_OFFSET = 40;
-    private const SPLIT_DIVISOR = 28;
+    //! Gap width: a share of the radius, grows with the screen
+    private const SPLIT_DIVISOR = 40;
 
     private var radius as Number = 0;
     private var penWidth as Number = 1;
@@ -33,7 +32,7 @@ class DayCircle {
         penReach = Numbers.halfUp(penWidth);
         radius = Dial.rim - penReach;
 
-        cutWidth = (Dial.rim - SPLIT_OFFSET) / SPLIT_DIVISOR;
+        cutWidth = Dial.rim / SPLIT_DIVISOR;
         cutReach = (penWidth / 2) + 1;
     }
 

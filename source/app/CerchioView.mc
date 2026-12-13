@@ -57,9 +57,9 @@ class CerchioView extends WatchUi.WatchFace {
         Dial.setup(dc);
 
         dayCircle.prepare();
-        rimMark.prepare(dayCircle.width(), dayCircle.middle());
+        rimMark.prepare(dayCircle.middle());
         secondsHand.place(dayCircle.inner());
-        goalDot.prepare(dayCircle.width(), rimMark.reach());
+        goalDot.prepare(rimMark.reach());
 
         faceBuffer.prepare();
         placeFrame(dc);
